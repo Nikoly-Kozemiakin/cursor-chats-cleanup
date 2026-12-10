@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireIdentity } from "../../../../../cursor/identity";
 import {
   CursorApiError,
   archiveAgent,
@@ -11,9 +10,7 @@ import { readJsonObject } from "@/lib/request-json";
 
 type RouteCtx = { params: Promise<{ id: string }> };
 
-export async function DELETE(request: NextRequest, ctx: RouteCtx) {
-  const identity = await requireIdentity(request);
-  if (identity instanceof Response) return identity;
+export async function DELETE(_request: NextRequest, ctx: RouteCtx) {
   const apiKey = getApiKey();
   if (!apiKey) {
     return NextResponse.json({ error: "missing_api_key" }, { status: 503 });
@@ -35,9 +32,6 @@ export async function DELETE(request: NextRequest, ctx: RouteCtx) {
 }
 
 export async function POST(request: NextRequest, ctx: RouteCtx) {
-  const identity = await requireIdentity(request);
-  if (identity instanceof Response) return identity;
-
   const apiKey = getApiKey();
   if (!apiKey) {
     return NextResponse.json({ error: "missing_api_key" }, { status: 503 });

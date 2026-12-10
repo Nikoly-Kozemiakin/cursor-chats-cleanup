@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireIdentity } from "../../../../cursor/identity";
 import {
   CursorApiError,
   getApiKey,
@@ -7,8 +6,6 @@ import {
 } from "@/lib/cursor-agents-api";
 
 export async function GET(request: NextRequest) {
-  const identity = await requireIdentity(request);
-  if (identity instanceof Response) return identity;
   const apiKey = getApiKey();
   if (!apiKey) {
     return NextResponse.json(

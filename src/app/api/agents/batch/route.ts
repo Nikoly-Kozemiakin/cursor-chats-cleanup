@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireIdentity } from "../../../../../cursor/identity";
 import { BATCH_CONCURRENCY, mapPool, parseBatchRequest } from "@/lib/batch-request";
 import {
   archiveAgent,
@@ -10,9 +9,6 @@ import {
 import { readJsonObject } from "@/lib/request-json";
 
 export async function POST(request: NextRequest) {
-  const identity = await requireIdentity(request);
-  if (identity instanceof Response) return identity;
-
   const apiKey = getApiKey();
   if (!apiKey) {
     return NextResponse.json({ error: "missing_api_key" }, { status: 503 });
