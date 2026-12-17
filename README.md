@@ -4,6 +4,8 @@ A web app to **list, archive, and permanently delete** cloud agents (chats on [c
 
 Local IDE chats and **CLI** sessions are **not included**. This dashboard only sees cloud agents (`bc-…`).
 
+![Cursor chat cleanup dashboard](docs/screenshot.png)
+
 | Chat type | How to delete |
 |-----------|----------------|
 | **Cloud agents** (this dashboard) | `DELETE /v1/agents/{id}`, or archive in the UI |
